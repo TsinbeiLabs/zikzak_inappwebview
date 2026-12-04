@@ -381,7 +381,7 @@ struct ArkWebComponent {
       if (!this.model.disposed) {
         // The controller owns the first navigation. An empty declarative src
         // cannot overwrite it or hold it until an unrelated page event.
-        Web({src: '', controller: this.model.view.controller})
+        Web({src: '', controller: this.model.view.controller, renderMode: RenderMode.SYNC_RENDER})
           .javaScriptAccess(this.model.settings.javaScriptEnabled ?? true)
           .domStorageAccess(true)
           .zoomAccess(this.model.settings.supportZoom ?? true)
