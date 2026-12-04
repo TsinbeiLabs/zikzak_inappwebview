@@ -386,7 +386,9 @@ struct ArkWebComponent {
   build() {
     Column() {
       if (!this.model.disposed) {
-        Web({src: 'about:blank', controller: this.model.view.controller})
+        // about:blank can skip onPageEnd, leaving imperative loads waiting
+        // for a bootstrap navigation ArkWeb never reports.
+        Web({src: 'data:text/html,%3C%21doctype%20html%3E', controller: this.model.view.controller})
           .javaScriptAccess(this.model.settings.javaScriptEnabled ?? true)
           .domStorageAccess(true)
           .zoomAccess(this.model.settings.supportZoom ?? true)

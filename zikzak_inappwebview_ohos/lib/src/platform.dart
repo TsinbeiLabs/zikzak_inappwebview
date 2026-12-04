@@ -83,7 +83,11 @@ class OhosInAppWebViewWidget extends PlatformInAppWebViewWidget {
         params.onWebViewCreated?.call(
           params.controllerFromPlatform?.call(controller) ?? controller,
         );
-        unawaited(controller.startInitialLoad());
+        if (params.initialUrlRequest != null ||
+            params.initialData != null ||
+            params.initialFile != null) {
+          unawaited(controller.startInitialLoad());
+        }
       },
     );
   }
